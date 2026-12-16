@@ -4,7 +4,9 @@
 
 Song Stitcher is a Mac app that joins songs that run into each other, such as the opening tracks of a continuous album, into a single `.m4a` file. The music isn't re-encoded, apart from about a tenth of a second at each join.
 
-It was made for [Radiologik](https://macinmind.com/Radiologik) stations. Radiologik Scheduler treats every file as a separate song, so it can split up two tracks that belong together. Once they're one file, they always play together, and the segue sounds the way it does on the album. The result is an ordinary AAC file, so it also works in Music and other players.
+The result is an ordinary AAC file that plays in Music and other players, with the segue intact even when the songs around it are shuffled.
+
+It also has features for [Radiologik](https://macinmind.com/Radiologik) stations. Radiologik Scheduler treats every file as a separate song, so it can split up two tracks that belong together; once they're one file, they always play together. Song Stitcher also carries over Radiologik's own track settings, such as overlap and fades. See [Radiologik](#radiologik).
 
 **[Download Song Stitcher 1.0](../../releases/latest)** (macOS 26 or later, Apple silicon or Intel)
 
@@ -20,6 +22,7 @@ It was made for [Radiologik](https://macinmind.com/Radiologik) stations. Radiolo
 - [Limits](#limits)
 - [Command line](#command-line)
 - [Build from source](#build-from-source)
+- [License](#license)
 
 ## Install
 
@@ -41,21 +44,19 @@ Your original files aren't changed.
 
 ![The Song Stitcher window with two tracks loaded and its controls numbered 1 to 13](docs/images/overview.png)
 
-| | |
-|---|---|
-| **1** | **Tracks**, in playing order. Point at one to show its remove button. |
-| **2** | **Join.** With three or more tracks there are several; click one to edit it. |
-| **3** | **Trims** for the end of the first track and the start of the next. |
-| **4** | **Waveform** around the join. Drag across it to hear any spot. |
-| **5** | **Loop** (⌘L) plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. **Original** plays the untouched tracks back to back for comparison. |
-| **6** | **Trim silence** removes near-silence on either side of the join. |
-| **7** | **Notes** about the join, such as a jump in level or silence at the start of the next track. |
-| **8** | **Artwork and tags** for the new file. Click a value to change it. |
-| **9** | **Cue sheet and chapters.** The cue sheet lists each song's start time in the Lyrics tag, and you can edit it. Chapter markers let you skip between songs in players that support them. |
-| **10** | **Radiologik track properties** that the new file will have. [More below.](#track-properties) |
-| **11** | **Sound Check** value for the new file. [More below.](#sound-check) |
-| **12** | **Join mode.** Leave this on Bridge for Radiologik. [More below.](#why-bridge-is-the-default) |
-| **13** | **Export** (⌘E). The new file's name is at the left. |
+1. **Tracks**, in playing order. Point at one to show its remove button.
+2. **Join.** With three or more tracks there are several; click one to edit it.
+3. **Trims** for the end of the first track and the start of the next.
+4. **Waveform** around the join. Drag across it to hear any spot.
+5. **Loop** (⌘L) plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. **Original** plays the untouched tracks back to back for comparison.
+6. **Trim silence** removes near-silence on either side of the join.
+7. **Notes** about the join, such as a jump in level or silence at the start of the next track.
+8. **Artwork and tags** for the new file. Click a value to change it.
+9. **Cue sheet and chapters.** The cue sheet lists each song's start time in the Lyrics tag, and you can edit it. Chapter markers let you skip between songs in players that support them.
+10. **Radiologik track properties** that the new file will have. [More below.](#track-properties)
+11. **Sound Check** value for the new file. [More below.](#sound-check)
+12. **Join mode.** Leave this on Bridge for Radiologik. [More below.](#why-bridge-is-the-default)
+13. **Export** (⌘E). The new file's name is at the left.
 
 ## Fine-tune a join
 
@@ -169,4 +170,8 @@ You need Xcode 27 on macOS 26 or later.
 
 `release.sh` makes a signed and notarized build, and needs a Developer ID certificate.
 
-Song Stitcher is an independent app and isn't affiliated with Radiologik or MacinMind Software.
+## License
+
+Song Stitcher is available under the [MIT License](LICENSE).
+
+It's an independent app and isn't affiliated with Radiologik or MacinMind Software.
