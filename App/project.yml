@@ -1,0 +1,54 @@
+name: SongStitcher
+options:
+  bundleIdPrefix: com.toastradio
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  SongStitcherCore:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "4"
+targets:
+  SongStitcher:
+    type: application
+    platform: macOS
+    sources:
+      - SongStitcher
+      - path: "../Icon/Song Stitcher.icon"
+        type: file
+        buildPhase: resources
+    info:
+      path: SongStitcher/Info.plist
+      properties:
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: AAC Audio
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.apple.m4a-audio, public.mpeg-4-audio]
+        # Tracks dragged from Music arrive as a library plist of this type.
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.apple.tv.metadata
+            UTTypeDescription: Music Tracks
+            UTTypeConformsTo: [public.xml]
+    dependencies:
+      - package: SongStitcherCore
+        product: SongStitcherCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.toastradio.SongStitcher
+        PRODUCT_NAME: Song Stitcher
+        ASSETCATALOG_COMPILER_APPICON_NAME: Song Stitcher
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: SongStitcher/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Song Stitcher
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES

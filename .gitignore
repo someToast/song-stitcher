@@ -1,0 +1,11 @@
+dist/
+App/build/
+App/build-release/
+.build/
+.swiftpm/
+Spike/
+.DS_Store
+xcuserdata/
+# Working notes, kept out of the repository
+PLAN.md
+music-tags edited.md

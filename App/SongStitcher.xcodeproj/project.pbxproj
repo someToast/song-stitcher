@@ -1,0 +1,406 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0627362807C0DDF1C3DEDED5 /* LoopPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14895CA5AA259E59D44C83E /* LoopPlayer.swift */; };
+		09B1CD4A23ADEAF96E797C52 /* StitchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC62B613448DD92013B76C /* StitchModel.swift */; };
+		1D4C3E2A45B45FE0A71F35BB /* Song Stitcher.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7AB9067ED2090FAF6E180A74 /* Song Stitcher.icon */; };
+		5274A3B7377FCEF6EDF2BBA0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB5C7A1894BA9A8DB569B87 /* SettingsView.swift */; };
+		6F0B1F4BDFDF6D0F641817FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52304A9EBEE20A5E7EF28379 /* ContentView.swift */; };
+		797BA9573B3A753DF0A24092 /* JoinEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437BC75614C5FBA99CFF2712 /* JoinEditor.swift */; };
+		BC40F081C3B7235EC336DBAD /* OutputPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C47593977BB156B2D12B2EC8 /* OutputPanel.swift */; };
+		D53CDD032FF72D35789EA725 /* MusicFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E770FF967D62239B5A7ADAC /* MusicFolder.swift */; };
+		F3C9CD976D18CF5F8049EDC4 /* SongStitcherCore in Frameworks */ = {isa = PBXBuildFile; productRef = CCA695483CA9350B37C32FF1 /* SongStitcherCore */; };
+		FF73D0EC09BF6FB396EA0245 /* SongStitcherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD8E9ED004421C66309CC40 /* SongStitcherApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		437BC75614C5FBA99CFF2712 /* JoinEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinEditor.swift; sourceTree = "<group>"; };
+		48656EF8D9FBB6129743E1A9 /* Song Stitcher */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Song Stitcher"; path = ..; sourceTree = SOURCE_ROOT; };
+		4BB654327CC191AE26CF576A /* SongStitcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SongStitcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		52304A9EBEE20A5E7EF28379 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		52FC62B613448DD92013B76C /* StitchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StitchModel.swift; sourceTree = "<group>"; };
+		6E770FF967D62239B5A7ADAC /* MusicFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicFolder.swift; sourceTree = "<group>"; };
+		7AB9067ED2090FAF6E180A74 /* Song Stitcher.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = "Song Stitcher.icon"; sourceTree = "<group>"; };
+		AEB5C7A1894BA9A8DB569B87 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B14895CA5AA259E59D44C83E /* LoopPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopPlayer.swift; sourceTree = "<group>"; };
+		BBD8E9ED004421C66309CC40 /* SongStitcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongStitcherApp.swift; sourceTree = "<group>"; };
+		C47593977BB156B2D12B2EC8 /* OutputPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputPanel.swift; sourceTree = "<group>"; };
+		E70117109A07DCF3998FAD3A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C8838A419B199DB728F10395 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3C9CD976D18CF5F8049EDC4 /* SongStitcherCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		233AEA7EF025270B22BB22CC /* Song Stitcher */ = {
+			isa = PBXGroup;
+			children = (
+				73C2848709D7D1A1C32932A5 /* Icon */,
+			);
+			name = "Song Stitcher";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		272ACCB3C0D0CF8AD022B8C7 = {
+			isa = PBXGroup;
+			children = (
+				9B57218CA85B1E94D3CBE1B2 /* Packages */,
+				233AEA7EF025270B22BB22CC /* Song Stitcher */,
+				3B281A150750CCCF754CA545 /* SongStitcher */,
+				7E1B912EC1099EF2552474BB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3B281A150750CCCF754CA545 /* SongStitcher */ = {
+			isa = PBXGroup;
+			children = (
+				52304A9EBEE20A5E7EF28379 /* ContentView.swift */,
+				E70117109A07DCF3998FAD3A /* Info.plist */,
+				437BC75614C5FBA99CFF2712 /* JoinEditor.swift */,
+				B14895CA5AA259E59D44C83E /* LoopPlayer.swift */,
+				6E770FF967D62239B5A7ADAC /* MusicFolder.swift */,
+				C47593977BB156B2D12B2EC8 /* OutputPanel.swift */,
+				AEB5C7A1894BA9A8DB569B87 /* SettingsView.swift */,
+				BBD8E9ED004421C66309CC40 /* SongStitcherApp.swift */,
+				52FC62B613448DD92013B76C /* StitchModel.swift */,
+			);
+			path = SongStitcher;
+			sourceTree = "<group>";
+		};
+		73C2848709D7D1A1C32932A5 /* Icon */ = {
+			isa = PBXGroup;
+			children = (
+				7AB9067ED2090FAF6E180A74 /* Song Stitcher.icon */,
+			);
+			path = Icon;
+			sourceTree = "<group>";
+		};
+		7E1B912EC1099EF2552474BB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4BB654327CC191AE26CF576A /* SongStitcher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9B57218CA85B1E94D3CBE1B2 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				48656EF8D9FBB6129743E1A9 /* Song Stitcher */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A276161A134AEFC315DF7C18 /* SongStitcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAA0A44F8F7304FB70ED1BA8 /* Build configuration list for PBXNativeTarget "SongStitcher" */;
+			buildPhases = (
+				2B765176DECC652A72CCB77C /* Sources */,
+				49574D337D44FFBE621A6EE9 /* Resources */,
+				C8838A419B199DB728F10395 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SongStitcher;
+			packageProductDependencies = (
+				CCA695483CA9350B37C32FF1 /* SongStitcherCore */,
+			);
+			productName = SongStitcher;
+			productReference = 4BB654327CC191AE26CF576A /* SongStitcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		45B3ABFFBA327DEBFCFAA3C3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A276161A134AEFC315DF7C18 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 11AE9F82B59E4F2332AFBE26 /* Build configuration list for PBXProject "SongStitcher" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 272ACCB3C0D0CF8AD022B8C7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C7641554C8CE55A82D2D07A9 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7E1B912EC1099EF2552474BB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A276161A134AEFC315DF7C18 /* SongStitcher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		49574D337D44FFBE621A6EE9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D4C3E2A45B45FE0A71F35BB /* Song Stitcher.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2B765176DECC652A72CCB77C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F0B1F4BDFDF6D0F641817FE /* ContentView.swift in Sources */,
+				797BA9573B3A753DF0A24092 /* JoinEditor.swift in Sources */,
+				0627362807C0DDF1C3DEDED5 /* LoopPlayer.swift in Sources */,
+				D53CDD032FF72D35789EA725 /* MusicFolder.swift in Sources */,
+				BC40F081C3B7235EC336DBAD /* OutputPanel.swift in Sources */,
+				5274A3B7377FCEF6EDF2BBA0 /* SettingsView.swift in Sources */,
+				FF73D0EC09BF6FB396EA0245 /* SongStitcherApp.swift in Sources */,
+				09B1CD4A23ADEAF96E797C52 /* StitchModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0EEF0D3BEB7C4ED2CB7EBB90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		2D642742DB44209716D557CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "Song Stitcher";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SongStitcher/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Song Stitcher";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.toastradio.SongStitcher;
+				PRODUCT_NAME = "Song Stitcher";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C98224F02B16B601372E1F08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F77C719F0CB22DA5819CFDC4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "Song Stitcher";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SongStitcher/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Song Stitcher";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.toastradio.SongStitcher;
+				PRODUCT_NAME = "Song Stitcher";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		11AE9F82B59E4F2332AFBE26 /* Build configuration list for PBXProject "SongStitcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C98224F02B16B601372E1F08 /* Debug */,
+				0EEF0D3BEB7C4ED2CB7EBB90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CAA0A44F8F7304FB70ED1BA8 /* Build configuration list for PBXNativeTarget "SongStitcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F77C719F0CB22DA5819CFDC4 /* Debug */,
+				2D642742DB44209716D557CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C7641554C8CE55A82D2D07A9 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CCA695483CA9350B37C32FF1 /* SongStitcherCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SongStitcherCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 45B3ABFFBA327DEBFCFAA3C3 /* Project object */;
+}
