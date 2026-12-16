@@ -44,19 +44,82 @@ Your original files aren't changed.
 
 ![The Song Stitcher window with two tracks loaded and its controls numbered 1 to 13](docs/images/overview.png)
 
-1. **Tracks**, in playing order. Point at one to show its remove button.
-2. **Join.** With three or more tracks there are several; click one to edit it.
-3. **Trims** for the end of the first track and the start of the next.
-4. **Waveform** around the join. Drag across it to hear any spot.
-5. **Loop** (⌘L) plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. **Original** plays the untouched tracks back to back for comparison.
-6. **Trim silence** removes near-silence on either side of the join.
-7. **Notes** about the join, such as a jump in level or silence at the start of the next track.
-8. **Artwork and tags** for the new file. Click a value to change it.
-9. **Cue sheet and chapters.** The cue sheet lists each song's start time in the Lyrics tag, and you can edit it. Chapter markers let you skip between songs in players that support them.
-10. **Radiologik track properties** that the new file will have. [More below.](#track-properties)
-11. **Sound Check** value for the new file. [More below.](#sound-check)
-12. **Join mode.** Leave this on Bridge for Radiologik. [More below.](#why-bridge-is-the-default)
-13. **Export** (⌘E). The new file's name is at the left.
+<table>
+  <tr>
+    <th colspan="3" align="left">Top of the window</th>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>1</b></td>
+    <td valign="top" width="200"><b>Tracks</b></td>
+    <td valign="top">The songs in playing order. Point at one to show its remove button.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>2</b></td>
+    <td valign="top" width="200"><b>Join</b></td>
+    <td valign="top">Where two songs meet. With three or more tracks there are several; click one to edit it.</td>
+  </tr>
+  <tr>
+    <th colspan="3" align="left">The selected join</th>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>3</b></td>
+    <td valign="top" width="200"><b>Trims</b></td>
+    <td valign="top">Cut the end of the first track and the start of the next.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>4</b></td>
+    <td valign="top" width="200"><b>Waveform</b></td>
+    <td valign="top">The audio around the join. Drag across it to hear any spot.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>5</b></td>
+    <td valign="top" width="200"><b>Loop</b> &nbsp;<kbd>⌘L</kbd></td>
+    <td valign="top">Plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. <b>Original</b> plays the untouched tracks back to back for comparison.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>6</b></td>
+    <td valign="top" width="200"><b>Trim silence</b></td>
+    <td valign="top">Removes near-silence on either side of the join.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>7</b></td>
+    <td valign="top" width="200"><b>Notes</b></td>
+    <td valign="top">Things to listen for, such as a jump in level or silence at the start of the next track.</td>
+  </tr>
+  <tr>
+    <th colspan="3" align="left">The new file</th>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>8</b></td>
+    <td valign="top" width="200"><b>Artwork and tags</b></td>
+    <td valign="top">Click a value to change it.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>9</b></td>
+    <td valign="top" width="200"><b>Cue sheet and chapters</b></td>
+    <td valign="top">The cue sheet lists each song's start time in the Lyrics tag, and you can edit it. Chapter markers let you skip between songs in players that support them.</td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>10</b></td>
+    <td valign="top" width="200"><b>Radiologik track properties</b></td>
+    <td valign="top">The settings the new file will have in Radiologik. <a href="#track-properties">More about track properties</a></td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>11</b></td>
+    <td valign="top" width="200"><b>Sound Check</b></td>
+    <td valign="top">The value the new file will have. <a href="#sound-check">More about Sound Check</a></td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>12</b></td>
+    <td valign="top" width="200"><b>Join mode</b></td>
+    <td valign="top">Leave this on Bridge for Radiologik. <a href="#why-bridge-is-the-default">Why Bridge is the default</a></td>
+  </tr>
+  <tr>
+    <td align="right" valign="top"><b>13</b></td>
+    <td valign="top" width="200"><b>Export</b> &nbsp;<kbd>⌘E</kbd></td>
+    <td valign="top">Saves the new file. Its name is at the left.</td>
+  </tr>
+</table>
 
 ## Fine-tune a join
 
