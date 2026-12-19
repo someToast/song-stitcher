@@ -8,7 +8,7 @@ The result is an ordinary AAC file that plays in Music and other players, with t
 
 It also has features for [Radiologik](https://macinmind.com/Radiologik) stations. Radiologik Scheduler treats every file as a separate song, so it can split up two tracks that belong together; once they're one file, they always play together. Song Stitcher also carries over Radiologik's own track settings, such as overlap and fades. See [Radiologik](#radiologik).
 
-**[Download Song Stitcher 1.01](../../releases/latest)** (macOS 26 or later, Apple silicon or Intel)
+**[Download Song Stitcher 1.1](../../releases/latest)** (macOS 26 or later, Apple silicon or Intel)
 
 ## Contents
 
@@ -26,7 +26,7 @@ It also has features for [Radiologik](https://macinmind.com/Radiologik) stations
 
 ## Install
 
-1. Download `Song-Stitcher-1.01.zip` from the [latest release](../../releases/latest) and open it.
+1. Download `Song-Stitcher-1.1.zip` from the [latest release](../../releases/latest) and open it.
 2. Drag Song Stitcher to your Applications folder and open it.
 
 The app is signed and notarized by Apple. macOS may ask for permission the first time you open songs from an external or network drive.
