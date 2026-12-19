@@ -28,12 +28,15 @@ struct OptionsArea: View {
                 Form {
                     Section {
                         Toggle("Cue sheet in Lyrics", isOn: $model.writeCueSheet)
+                            .help("Write each song's start time, artist and title in the Lyrics tag")
                         if model.writeCueSheet { CueSheetEditor() }
                         Toggle("Chapter markers", isOn: $model.writeChapters)
+                            .help("Add a chapter for each song, for players that support them")
                     }
                     Section {
                         Toggle("Radiologik track properties", isOn: $model.writeRadiologik)
                             .disabled(!model.hasRadiologikProperties)
+                            .help("Copy the start settings from the first track and the end settings from the last")
                         if let r = model.merged?.radiologik, model.writeRadiologik {
                             Text("Ramp \(t(r, .ramp)), start trim \(t(r, .startTrim)), fade in \(t(r, .fadeIn)) from track 1; overlap \(t(r, .overlap)), end trim \(t(r, .endTrim)), fade out \(t(r, .fadeOut)) from the last.")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -53,6 +56,7 @@ struct OptionsArea: View {
                             Text("Exact").tag(JoinMode.exact)
                         }
                         .pickerStyle(.segmented)
+                        .help("Bridge plays seamlessly everywhere, including Radiologik. Exact is fully lossless, but Radiologik plays a hiccup at the join.")
                         Text(model.mode == .bridge
                              ? "Re-encodes about 0.1 s at each join so it plays seamlessly everywhere."
                              : "Fully lossless, but only Music and Quick Look play the joins smoothly.")
@@ -71,11 +75,13 @@ struct OptionsArea: View {
                     .lineLimit(1).truncationMode(.middle)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
+                    .help("Suggested file name. You can change it when you export.")
                 Spacer()
                 Button("Export…", action: export)
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .keyboardShortcut("e")
+                    .help("Save the joined file (⌘E). Your original files aren't changed.")
                     .disabled(!model.canExport)
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
@@ -99,6 +105,7 @@ struct CueSheetEditor: View {
                 .scrollContentBackground(.hidden)
                 .padding(4)
                 .background(.background, in: RoundedRectangle(cornerRadius: 6))
+                .help("Click to edit what goes in the Lyrics tag")
             HStack {
                 if model.cueIsStale {
                     Label("Song times changed since you edited this.", systemImage: "exclamationmark.triangle")
@@ -110,6 +117,7 @@ struct CueSheetEditor: View {
                 Spacer()
                 if model.cueIsEdited {
                     Button("Reset") { model.resetCueSheet() }.controlSize(.small)
+                        .help("Discard your edits and use the generated cue sheet")
                 }
             }
             .font(.caption)
@@ -128,14 +136,13 @@ struct TagRow: View {
 
     var body: some View {
         HStack {
-            editor
+            editor.help(field.summary)
             if model.isEdited(field) {
                 Button("Revert", systemImage: "arrow.uturn.backward") { model.revertTag(field) }
                     .labelStyle(.iconOnly).buttonStyle(.borderless)
                     .help(field == .trackNumber ? "Go back to the album's track count + 1" : "Go back to the value from the songs")
             }
         }
-        .help(field.summary)
     }
 
     @ViewBuilder private var editor: some View {
@@ -252,7 +259,7 @@ struct ArtworkWell: View {
                         Button("Use Track 1's Artwork") { model.revertArtwork() }
                     }
                 }
-                .help("Drop an image to replace the artwork")
+                .help("Drop or paste an image to replace the artwork. Right-click for more options.")
             if model.artworkIsEdited {
                 Button("Use Track 1's Artwork", systemImage: "arrow.uturn.backward") { model.revertArtwork() }
                     .labelStyle(.iconOnly).buttonStyle(.borderless)
@@ -349,14 +356,17 @@ struct SoundCheckRow: View {
     var body: some View {
         @Bindable var model = model
         let sc = model.merged?.soundCheck
-        Toggle(isOn: $model.writeSoundCheck) {
-            HStack(spacing: 6) {
-                Text("Sound Check")
-                if model.writeSoundCheck, sc?.needsCaution == true {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
-                        .help(sc?.missing == true ? "A track has no Sound Check value" : "The tracks' Sound Check values are far apart")
-                }
+        let help = "Write one Sound Check value for the whole file, and use Sound Check in the loop and waveform. The audio itself isn't changed."
+        // Laid out by hand so the warning can have its own tooltip.
+        HStack(spacing: 6) {
+            Text("Sound Check").help(help)
+            if model.writeSoundCheck, let sc, sc.needsCaution {
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+                    .help(sc.missing ? "A track has no Sound Check value, so none will be written"
+                          : String(format: "The songs' values are %.1f dB apart, so one may sound too quiet or too loud in the joined file", sc.spreadDB))
             }
+            Spacer()
+            Toggle("Sound Check", isOn: $model.writeSoundCheck).labelsHidden().help(help)
         }
         .disabled(sc?.anyPresent != true)
         if let sc, model.writeSoundCheck {

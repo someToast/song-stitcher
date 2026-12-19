@@ -194,6 +194,7 @@ final class StitchModel {
         meta.soundCheck.refine(with: l)
         merged = meta
         if let session { Task { await session.setMetadata(meta) } }
+        if writeSoundCheck, !compareIdeal { refreshPreview() }  // the loop plays at the new value
     }
 
     private static func expand(_ urls: [URL]) -> [URL] {
@@ -374,7 +375,9 @@ final class StitchModel {
             do {
                 let raw = try await session.preview(join: join, before: half, after: half, ideal: ideal)
                 guard !Task.isCancelled, self.session === session else { return }
-                let clip = Self.window(raw, half: half)
+                // Drawn and heard as Sound Check plays it; the export stays at the audio's own level.
+                let gains = soundCheckGains(join: join, original: ideal)
+                let clip = Self.window(raw, half: half).applyingGains(before: gains.before, after: gains.after)
                 currentClip = clip
                 waveform = Waveform(clip)
                 previewError = nil
@@ -389,6 +392,25 @@ final class StitchModel {
                 previewError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             }
         }
+    }
+
+    /// What Sound Check does to each side of a join in the loop: nothing
+    /// when its switch is off.
+    private func soundCheckGains(join: Int, original: Bool) -> (before: Double, after: Double) {
+        guard writeSoundCheck, let merged else { return (0, 0) }
+        return merged.soundCheck.playbackGains(join: join, original: original)
+    }
+
+    /// "SC original −5.1 dB · exported −7.0 dB (−1.9 dB shift)", or
+    /// just the original when no value will be written. Nil without one.
+    func soundCheckText(track: Int) -> String? {
+        guard let sc = merged?.soundCheck, sc.trackGains.indices.contains(track), let original = sc.trackGains[track] else { return nil }
+        // Whole tenths, so the shift always matches the two values shown.
+        func tenths(_ v: Double) -> Int { Int((v * 10).rounded()) }
+        func db(_ t: Int) -> String { (t < 0 ? "−" : t > 0 ? "+" : "") + String(format: "%.1f dB", Double(abs(t)) / 10) }
+        let text = "SC original \(db(tenths(original)))"
+        guard writeSoundCheck, let exported = sc.combined?.gainDB else { return text }
+        return text + " · exported \(db(tenths(exported))) (\(db(tenths(exported) - tenths(original))) shift)"
     }
 
     /// Cuts the clip to exactly `half` seconds either side of the join.

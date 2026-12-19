@@ -159,6 +159,7 @@ struct TrackCard: View {
             if hovering {
                 Button("Remove", systemImage: "xmark.circle.fill") { model.remove([item.id]) }
                     .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(.secondary)
+                    .help("Remove this track from the window. The file isn't deleted.")
                     .padding(6)
             }
         }

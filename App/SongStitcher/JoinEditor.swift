@@ -41,7 +41,7 @@ struct JoinEditor: View {
                 TrimControls(
                     endMS: Int(model.ms(settings.trimEndFrames).rounded()),
                     startMS: Int(model.ms(settings.trimStartFrames).rounded()),
-                    endHelp: "Trim the end of \(a)", startHelp: "Trim the start of \(b)",
+                    endHelp: "the end of \(a)", startHelp: "the start of \(b)",
                     setEnd: { v in model.update(join: join) { $0.trimEndFrames = model.frames(Double(v)) } },
                     setStart: { v in model.update(join: join) { $0.trimStartFrames = model.frames(Double(v)) } },
                     editing: { model.pauseForEditing($0) })
@@ -63,7 +63,7 @@ struct JoinEditor: View {
             }
             .controlSize(.large)
             .disabled(model.waveform == nil)
-            .help("Loop the join (⌘L)")
+            .help(model.player.isPlaying ? "Stop the loop (⌘L)" : "Play the join over and over (⌘L)")
 
             HStack(spacing: 6) {
                 Text("Loop").foregroundStyle(.secondary)
@@ -78,6 +78,7 @@ struct JoinEditor: View {
                 Text(String(format: "%.1f s", model.loopLength))
                     .monospacedDigit().frame(width: 40, alignment: .leading)
             }
+            .help("How much to play, centered on the join")
 
             Picker("Listen to", selection: $model.compareIdeal) {
                 Text("Joined").tag(false)
@@ -86,7 +87,7 @@ struct JoinEditor: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             .frame(width: 200)
-            .help("Original: the untouched tracks played back to back, for comparison")
+            .help("Joined: as it will be exported. Original: the untouched tracks back to back. Each plays at its Sound Check level when Sound Check is on.")
 
             Spacer()
             if model.musicFolder.enabled, let drive = model.networkDriveName {
@@ -115,15 +116,18 @@ struct JoinEditor: View {
                     set: { on in model.update(join: join) { $0.silenceTrim = on ? SilenceTrim() : nil } }
                 ))
                 .toggleStyle(.checkbox)
+                .help("Remove near-silence on both sides of the join")
                 // Always laid out, so checking the box doesn't move anything.
                 let trim = s.silenceTrim ?? SilenceTrim()
                 Group {
                     LabeledSlider(label: "below", value: trim.thresholdDB, range: -80 ... -30, step: 1, unit: "dBFS") { v in
                         model.update(join: join) { $0.silenceTrim?.thresholdDB = v }
                     }
+                    .help("Audio quieter than this counts as silence")
                     LabeledSlider(label: "keep", value: trim.marginMS, range: 0 ... 50, step: 1, unit: "ms") { v in
                         model.update(join: join) { $0.silenceTrim?.marginMS = v }
                     }
+                    .help("How much of the silence to leave next to the music")
                 }
                 .opacity(s.silenceTrim == nil ? 0 : 1)
                 .allowsHitTesting(s.silenceTrim != nil)
@@ -131,6 +135,7 @@ struct JoinEditor: View {
                 Spacer()
                 Button("Reset Join") { model.update(join: join) { $0 = JoinSettings() } }
                     .controlSize(.small)
+                    .help("Clear this join's trims and silence settings")
                     .opacity(s == JoinSettings() ? 0 : 1)
                     .allowsHitTesting(s != JoinSettings())
             }
@@ -193,9 +198,9 @@ struct TrimControls: View {
         HStack(spacing: 0) {
             HStack(spacing: 6) {
                 Spacer(minLength: 0)
-                NudgeButton(left: true, value: endMS, moreDirection: -1, help: "\(endHelp) more", set: setEnd, editing: editing)
-                Text("\(endMS) ms").monospacedDigit()
-                NudgeButton(left: false, value: endMS, moreDirection: -1, help: "\(endHelp) less", set: setEnd, editing: editing)
+                NudgeButton(left: true, value: endMS, moreDirection: -1, help: "Trim more off \(endHelp)", set: setEnd, editing: editing)
+                Text("\(endMS) ms").monospacedDigit().help("Time trimmed off \(endHelp)")
+                NudgeButton(left: false, value: endMS, moreDirection: -1, help: "Trim less off \(endHelp)", set: setEnd, editing: editing)
             }
             .frame(width: Self.sideWidth)
             Rectangle()
@@ -204,9 +209,9 @@ struct TrimControls: View {
                 .mask(VStack(spacing: 3) { ForEach(0 ..< 5, id: \.self) { _ in Rectangle().frame(height: 3) } })
                 .frame(width: Self.iconWidth)
             HStack(spacing: 6) {
-                NudgeButton(left: true, value: startMS, moreDirection: 1, help: "\(startHelp) less", set: setStart, editing: editing)
-                Text("\(startMS) ms").monospacedDigit()
-                NudgeButton(left: false, value: startMS, moreDirection: 1, help: "\(startHelp) more", set: setStart, editing: editing)
+                NudgeButton(left: true, value: startMS, moreDirection: 1, help: "Trim less off \(startHelp)", set: setStart, editing: editing)
+                Text("\(startMS) ms").monospacedDigit().help("Time trimmed off \(startHelp)")
+                NudgeButton(left: false, value: startMS, moreDirection: 1, help: "Trim more off \(startHelp)", set: setStart, editing: editing)
                 Spacer(minLength: 0)
             }
             .frame(width: Self.sideWidth)
@@ -266,7 +271,7 @@ struct NudgeButton: View {
                         pressed = false
                     }
             )
-            .help("\(help): click for 1 ms, Shift-click for 10 ms, or drag sideways")
+            .help("\(help). Click for 1 ms, Shift-click for 10 ms, or drag sideways.")
     }
 
     private var unit: Int { NSEvent.modifierFlags.contains(.shift) ? 10 : 1 }
@@ -312,7 +317,6 @@ struct WaveformView: View {
                         .onEnded { _ in model.player.endScrub() }
                 )
         }
-        .help("Click to move the playhead, drag to scrub")
     }
 
     private var content: some View {
@@ -336,6 +340,8 @@ struct WaveformView: View {
                                    with: .color(.orange), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                 }
                 .padding(.vertical, 4)
+                // Here rather than on the whole view, where it would hide the labels' own tooltips.
+                .help("Click to move the playhead, or drag to scrub. Drawn at the Sound Check level when Sound Check is on.")
 
                 VStack {
                     HStack {
@@ -349,12 +355,44 @@ struct WaveformView: View {
                 .padding(.horizontal, 6).padding(.vertical, 4)
                 .allowsHitTesting(false)
 
+                GeometryReader { geo in
+                    let jx = w.joinPosition * geo.size.width
+                    ZStack(alignment: .bottomLeading) {
+                        SoundCheckLabel(track: model.selectedJoin)
+                            .frame(width: max(0, jx - 6), alignment: .leading)
+                        SoundCheckLabel(track: model.selectedJoin + 1)
+                            .frame(width: max(0, geo.size.width - jx - 6), alignment: .leading)
+                            .offset(x: jx)
+                    }
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .bottomLeading)
+                }
+
                 Playhead()
             } else {
                 ProgressView().controlSize(.small)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+}
+
+/// A track's Sound Check value, what it plays at in the exported file, and
+/// the difference. Empty if the track has none.
+struct SoundCheckLabel: View {
+    @Environment(StitchModel.self) private var model
+    let track: Int
+
+    var body: some View {
+        if let text = model.soundCheckText(track: track) {
+            Text(text)
+                .font(.caption2).monospacedDigit().foregroundStyle(.secondary)
+                .lineLimit(1).truncationMode(.tail)
+                .padding(.horizontal, 3).padding(.vertical, 1)
+                // Keeps it readable over loud waveforms.
+                .background(.background.secondary.opacity(0.85), in: RoundedRectangle(cornerRadius: 3))
+                .help("This song's own Sound Check value, the exported file's value, and the difference")
+                .padding(.leading, 3).padding(.bottom, 3)
+        }
     }
 }
 

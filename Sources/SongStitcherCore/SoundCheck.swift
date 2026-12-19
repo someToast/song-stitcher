@@ -122,6 +122,16 @@ public struct SoundCheckSummary: Sendable, Equatable {
         return trackGains.map { $0.map { c - $0 } }
     }
 
+    /// The gains in dB a player using Sound Check applies either side of a
+    /// join: the joined file's single value, or with `original` each track's
+    /// own. A missing value means no adjustment.
+    public func playbackGains(join: Int, original: Bool) -> (before: Double, after: Double) {
+        guard trackGains.indices.contains(join), trackGains.indices.contains(join + 1) else { return (0, 0) }
+        if original { return (trackGains[join] ?? 0, trackGains[join + 1] ?? 0) }
+        let gain = combined?.gainDB ?? 0
+        return (gain, gain)
+    }
+
     /// Worth a look: a track without Sound Check, or a wide spread.
     public var needsCaution: Bool { missing || spreadDB >= SoundCheck.cautionSpreadDB }
 }

@@ -51,6 +51,33 @@ struct SoundCheckTests {
         #expect(SoundCheckSummary(tracks: tracks).needsCaution)
     }
 
+    @Test("Loop gains: one value for the joined file, each track's own for the originals")
+    func loopGains() async throws {
+        let dir = try Fixture.folder()
+        let album = try Fixture.album(in: dir)
+        let urls = Array(album.urls.prefix(2))
+        let session = try await StitchSession(urls: urls)
+        var tracks = session.tracks
+        tracks[0].metadata.soundCheck = sirius
+        let partial = SoundCheckSummary(tracks: tracks)
+        #expect(partial.playbackGains(join: 0, original: false) == (0, 0))
+        #expect(partial.playbackGains(join: 0, original: true) == (sirius.gainDB, 0))
+
+        tracks[1].metadata.soundCheck = eye
+        let s = SoundCheckSummary(tracks: tracks)
+        let written = try #require(s.combined).gainDB
+        #expect(s.playbackGains(join: 0, original: false) == (written, written))
+        #expect(s.playbackGains(join: 0, original: true) == (sirius.gainDB, eye.gainDB))
+        #expect(s.playbackGains(join: 1, original: true) == (0, 0))   // no such join
+
+        // The change falls exactly at the join.
+        let clip = PreviewClip(sampleRate: 44100, channels: [[1, 1, 1, 1], [-1, -1, -1, -1]], joinFrame: 2)
+        let out = clip.applyingGains(before: -20, after: -40)
+        #expect(zip(out.channels[0], [0.1, 0.1, 0.01, 0.01] as [Float]).allSatisfy { abs($0 - $1) < 1e-6 })
+        #expect(zip(out.channels[1], [-0.1, -0.1, -0.01, -0.01] as [Float]).allSatisfy { abs($0 - $1) < 1e-6 })
+        #expect(clip.applyingGains(before: 0, after: 0).channels == clip.channels)
+    }
+
     @Test("Export writes the combined value, and the option turns it off")
     func export() async throws {
         let dir = try Fixture.folder()

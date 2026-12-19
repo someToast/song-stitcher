@@ -54,7 +54,7 @@ public enum TagField: String, CaseIterable, Codable, Sendable, Identifiable {
         case .title: "Song name"
         case .album: "Album name"
         case .year: "Release year or full date"
-        case .trackNumber: "Track number. Defaults to the album's count + 1, so the joined track sorts after the album's own tracks"
+        case .trackNumber: "Defaults to one more than the album's track count, so the joined file sorts after the album's own songs"
         case .artist: "Performing artist"
         case .sortArtist: "Artist as sorted, e.g. \"Beatles, The\""
         case .albumArtist: "Artist for the whole album; groups compilations and featured-artist tracks"

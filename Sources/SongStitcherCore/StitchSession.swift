@@ -40,6 +40,17 @@ public struct PreviewClip: Sendable {
     public init(sampleRate: Double, channels: [[Float]], joinFrame: Int) {
         self.sampleRate = sampleRate; self.channels = channels; self.joinFrame = joinFrame
     }
+
+    /// The clip as it sounds with a gain in dB either side of the join.
+    public func applyingGains(before: Double, after: Double) -> PreviewClip {
+        guard before != 0 || after != 0 else { return self }
+        let a = Float(pow(10, before / 20)), b = Float(pow(10, after / 20))
+        var out = self
+        for c in out.channels.indices {
+            for i in out.channels[c].indices { out.channels[c][i] *= i < joinFrame ? a : b }
+        }
+        return out
+    }
 }
 
 /// A set of tracks to join, with per-join settings and tags. Load once,

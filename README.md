@@ -8,7 +8,7 @@ The result is an ordinary AAC file that plays in Music and other players, with t
 
 It also has features for [Radiologik](https://macinmind.com/Radiologik) stations. Radiologik Scheduler treats every file as a separate song, so it can split up two tracks that belong together; once they're one file, they always play together. Song Stitcher also carries over Radiologik's own track settings, such as overlap and fades. See [Radiologik](#radiologik).
 
-**[Download Song Stitcher 1.0](../../releases/latest)** (macOS 26 or later, Apple silicon or Intel)
+**[Download Song Stitcher 1.01](../../releases/latest)** (macOS 26 or later, Apple silicon or Intel)
 
 ## Contents
 
@@ -26,7 +26,7 @@ It also has features for [Radiologik](https://macinmind.com/Radiologik) stations
 
 ## Install
 
-1. Download `Song-Stitcher-1.0.zip` from the [latest release](../../releases/latest) and open it.
+1. Download `Song-Stitcher-1.01.zip` from the [latest release](../../releases/latest) and open it.
 2. Drag Song Stitcher to your Applications folder and open it.
 
 The app is signed and notarized by Apple. macOS may ask for permission the first time you open songs from an external or network drive.
@@ -34,7 +34,7 @@ The app is signed and notarized by Apple. macOS may ask for permission the first
 ## Join two songs
 
 1. Drag two or more `.m4a` tracks, or a folder of them, into the window. You can also drag songs [straight from Music](#drag-songs-from-music). Files dropped together are sorted by disc and track number. To change the order, drag one track onto another.
-2. Click **Loop** to hear the join repeat. What you hear is the audio that will be exported.
+2. Click **Loop** to hear the join repeat. What you hear is the audio that will be exported, at the volume Sound Check will give it.
 3. If you hear a gap at the join, turn on **Trim silence**.
 4. Click **Export…**. The save panel opens in the first track's folder.
 
@@ -43,6 +43,8 @@ Your original files aren't changed.
 ## The window
 
 ![The Song Stitcher window with two tracks loaded and its controls numbered 1 to 13](docs/images/overview.png)
+
+Rest the pointer on any control to see what it does.
 
 <table>
   <tr>
@@ -69,12 +71,12 @@ Your original files aren't changed.
   <tr>
     <td align="right" valign="top"><b>4</b></td>
     <td valign="top" width="200"><b>Waveform</b></td>
-    <td valign="top">The audio around the join. Drag across it to hear any spot.</td>
+    <td valign="top">The audio around the join, drawn at its Sound Check level. Drag across it to hear any spot. The <b>SC</b> line under each song shows its Sound Check value and how much that changes in the new file.</td>
   </tr>
   <tr>
     <td align="right" valign="top"><b>5</b></td>
     <td valign="top" width="200"><b>Loop</b> &nbsp;<kbd>⌘L</kbd></td>
-    <td valign="top">Plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. <b>Original</b> plays the untouched tracks back to back for comparison.</td>
+    <td valign="top">Plays the join over and over. The slider sets how much you hear, from 1 to 10 seconds. <b>Joined</b> plays the new file, and <b>Original</b> plays the untouched tracks back to back for comparison.</td>
   </tr>
   <tr>
     <td align="right" valign="top"><b>6</b></td>
@@ -149,9 +151,16 @@ Track Prep's loudness results aren't copied, because they were measured on one s
 
 ### Sound Check
 
-If every track has a Sound Check value, from iVolume for example, Song Stitcher measures the songs and writes a new value for the joined file. In tests on eight joins, it came within 0.1 dB of the value iVolume gave the same file.
+If every track has a Sound Check value, from iVolume for example, Song Stitcher measures the songs and writes a new value to the joined file. In tests on eight joins, it came within 0.1 dB of the value iVolume gave the same file.
 
 One value has to cover the whole file, so a quiet song joined to a loud one plays quieter than it would on its own. The app shows how far each song shifts, and a yellow warning appears when their values are 6 dB or more apart. Song Stitcher never changes the level of the audio itself.
+
+You can hear the difference before you export. While the Sound Check switch is on, the loop and the waveform follow it:
+
+- **Joined** uses the new file's one value for both songs.
+- **Original** uses each song's own value, which is how the separate tracks play now.
+
+The line at the bottom of each song's waveform gives the numbers, such as "SC original −5.1 dB · exported −7.0 dB (−1.9 dB shift)". Turn the switch off to hear both songs with no Sound Check, and to leave the value out of the new file.
 
 If any track has no Sound Check value, none is written. Run iVolume on the exported file instead.
 
