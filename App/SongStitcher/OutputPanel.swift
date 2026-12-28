@@ -30,8 +30,6 @@ struct OptionsArea: View {
                         Toggle("Cue sheet in Lyrics", isOn: $model.writeCueSheet)
                             .help("Write each song's start time, artist and title in the Lyrics tag")
                         if model.writeCueSheet { CueSheetEditor() }
-                        Toggle("Chapter markers", isOn: $model.writeChapters)
-                            .help("Add a chapter for each song, for players that support them")
                     }
                     Section {
                         Toggle("Radiologik track properties", isOn: $model.writeRadiologik)

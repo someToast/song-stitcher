@@ -223,9 +223,6 @@ public actor StitchSession {
 
         let first = sources[0], lastSource = sources[sources.count - 1]
         let lyrics = metadata.writeCueSheet ? (metadata.cueSheet ?? CueSheet.text(p.marks, sampleRate: first.sampleRate)) : nil
-        let chapters = metadata.writeChapters ? p.marks.enumerated().map { i, m in
-            Chapter(title: m.title, start: m.startFrame, duration: (i + 1 < p.marks.count ? p.marks[i + 1].startFrame : p.totalFrames) - m.startFrame)
-        } : []
 
         var buffers: [CMSampleBuffer] = []
         switch mode {
@@ -238,12 +235,12 @@ public actor StitchSession {
             }
             try await M4AWriter.write(to: temp, buffers: buffers, format: first.formatDescription, sampleRate: first.sampleRate,
                                       framesPerPacket: first.fpp, priming: first.priming, remainder: lastSource.remainder,
-                                      metadata: metadata.items(lyrics: lyrics), chapters: chapters)
+                                      metadata: metadata.items(lyrics: lyrics))
         case .exact:
             for s in sources { buffers += s.buffers }
             try await M4AWriter.write(to: temp, buffers: buffers, format: first.formatDescription, sampleRate: first.sampleRate,
                                       framesPerPacket: first.fpp, priming: 0, remainder: 0,
-                                      metadata: metadata.items(lyrics: lyrics), chapters: chapters)
+                                      metadata: metadata.items(lyrics: lyrics))
             try writeEditList(temp, p.segments)
         }
 
@@ -297,7 +294,7 @@ public actor StitchSession {
             let temp = FileManager.default.temporaryDirectory.appendingPathComponent("songstitcher-preview-\(UUID().uuidString).m4a")
             defer { try? FileManager.default.removeItem(at: temp) }
             try await M4AWriter.write(to: temp, buffers: buffers, format: a.formatDescription, sampleRate: sr, framesPerPacket: fpp,
-                                      priming: lead, remainder: 0, metadata: [], chapters: [])
+                                      priming: lead, remainder: 0, metadata: [])
             let file = try AVAudioFile(forReading: temp, commonFormat: .pcmFormatFloat32, interleaved: false)
             guard let pcm = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)) else {
                 throw StitchError.writingFailed("preview buffer")

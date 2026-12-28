@@ -43,7 +43,7 @@ enum Fixture {
         let source = try await SourceTrack.load(url)
         let out = url.deletingPathExtension().appendingPathExtension("tagged.m4a")
         try await M4AWriter.write(to: out, buffers: source.buffers, format: source.formatDescription, sampleRate: source.sampleRate,
-                                  framesPerPacket: source.fpp, priming: source.priming, remainder: source.remainder, metadata: items, chapters: [])
+                                  framesPerPacket: source.fpp, priming: source.priming, remainder: source.remainder, metadata: items)
         return out
     }
 

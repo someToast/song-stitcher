@@ -22,7 +22,6 @@ Options:
   --title TEXT             Title (default: "Title 1 / Title 2")
   --artist TEXT            Artist (default: distinct artists joined with " & ")
   --no-cue                 Don't write the cue sheet into Lyrics
-  --no-chapters            Don't write chapter markers
   --no-radiologik          Don't carry Radiologik track properties (overlap, trims, fades)
   --no-sound-check         Don't write Sound Check (the tracks' iTunNORM averaged by length)
   --overwrite              Replace the output file if it exists
@@ -40,7 +39,6 @@ struct Options {
     var title: String?
     var artist: String?
     var cue = true
-    var chapters = true
     var radiologik = true
     var soundCheck = true
     var overwrite = false
@@ -92,7 +90,6 @@ func parse(_ args: [String]) -> Options {
         case "--title": o.title = value(a)
         case "--artist": o.artist = value(a)
         case "--no-cue": o.cue = false
-        case "--no-chapters": o.chapters = false
         case "--no-radiologik": o.radiologik = false
         case "--no-sound-check": o.soundCheck = false
         case "--overwrite": o.overwrite = true
@@ -161,7 +158,6 @@ func run() async throws {
     if let title = o.title { meta.title = title }
     if let artist = o.artist { meta.artist = artist }
     meta.writeCueSheet = o.cue
-    meta.writeChapters = o.chapters
     meta.writeRadiologikProperties = o.radiologik
     meta.writeSoundCheck = o.soundCheck
     if o.soundCheck, meta.soundCheck.combined != nil, !o.reportOnly {

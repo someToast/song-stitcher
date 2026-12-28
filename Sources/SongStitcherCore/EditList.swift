@@ -79,7 +79,7 @@ private func parseBoxes(_ data: Data, _ range: Range<Int>, deep: Bool) throws ->
 }
 
 /// Rewrites the file's audio track to play only `segments`, back to back,
-/// with an MP4 edit list (Exact mode). Other tracks (chapters) are untouched.
+/// with an MP4 edit list (Exact mode).
 func writeEditList(_ url: URL, _ segments: [EditSegment]) throws {
     let data = try Data(contentsOf: url)
     let top = try topLevelBoxes(data)

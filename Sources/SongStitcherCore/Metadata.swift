@@ -132,8 +132,6 @@ public struct JoinedMetadata: Sendable {
     public var composer: String?
     /// Write a cue sheet ("MM:SS Artist - Title" per song) into Lyrics.
     public var writeCueSheet = true
-    /// Write a chapter marker for each song.
-    public var writeChapters = true
     /// The joined file's track number. Defaults to the album's track count
     /// + 1 (so it sorts after the album's own tracks), or track 1's number
     /// when the album has no count. Nil writes none.

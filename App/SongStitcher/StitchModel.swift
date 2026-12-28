@@ -32,7 +32,6 @@ final class StitchModel {
     // Options remembered between launches.
     var mode: JoinMode = Prefs.mode { didSet { Prefs.mode = mode; rebuild() } }
     var writeCueSheet = Prefs.bool("writeCueSheet") { didSet { Prefs.set(writeCueSheet, "writeCueSheet"); rebuild() } }
-    var writeChapters = Prefs.bool("writeChapters") { didSet { Prefs.set(writeChapters, "writeChapters"); rebuild() } }
     var writeRadiologik = Prefs.bool("writeRadiologik") { didSet { Prefs.set(writeRadiologik, "writeRadiologik"); rebuild() } }
     var writeSoundCheck = Prefs.bool("writeSoundCheck") { didSet { Prefs.set(writeSoundCheck, "writeSoundCheck"); rebuild() } }
     /// Loop length in seconds, centered on the join.
@@ -330,7 +329,6 @@ final class StitchModel {
         meta.shownFields = Set(tagFields)
         meta.cueSheet = cueOverride
         meta.writeCueSheet = writeCueSheet
-        meta.writeChapters = writeChapters
         meta.writeRadiologikProperties = writeRadiologik
         meta.writeSoundCheck = writeSoundCheck
         let measured = tracks.compactMap { loudness[$0.info.url] }

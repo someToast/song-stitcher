@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import SongStitcherCore
 
-@Suite("Tags, cue sheet and chapters")
+@Suite("Tags and cue sheet")
 struct MetadataTests {
     static let png = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")!
 
@@ -37,13 +37,6 @@ struct MetadataTests {
             if let id = item.identifier?.rawValue { out[id] = item }
         }
         return out
-    }
-
-    /// Chapters in whatever language the file declares (ours: undetermined).
-    func chapterGroups(_ url: URL) async throws -> [AVTimedMetadataGroup] {
-        let asset = AVURLAsset(url: url)
-        guard let locale = try await asset.load(.availableChapterLocales).first else { return [] }
-        return try await asset.loadChapterMetadataGroups(withTitleLocale: locale, containingItemsWithCommonKeys: [])
     }
 
     @Test("Titles, artists and composers merge; album tags come from track 1")
@@ -83,30 +76,27 @@ struct MetadataTests {
         #expect(lyrics == String(format: "00:00 Artist A - First Song\r00:%02d Artist A - Second Song\r00:%02d Artist B - Third: Song/Part", s2, s3))
     }
 
-    @Test("Chapters mark each song, and AVAudioFile still reads the file")
-    func chapters() async throws {
+    @Test("The file holds only the audio track, in both modes: a chapter track stops iCloud syncing", arguments: JoinMode.allCases)
+    func audioOnly(mode: JoinMode) async throws {
         let dir = try Fixture.folder()
-        let urls = try await taggedAlbum(in: dir)
+        let session = try await StitchSession(urls: try await taggedAlbum(in: dir))
+        await session.setMode(mode)
         let out = dir.appendingPathComponent("joined.m4a")
-        let result = try await StitchSession(urls: urls).export(to: out)
-        let groups = try await chapterGroups(out)
-        #expect(groups.count == 3)
-        for (g, song) in zip(groups, result.songs) {
-            #expect(abs(g.timeRange.start.seconds - Double(song.startFrame) / 44100) < 0.01)
-            let title = try await g.items.first?.load(.stringValue)
-            #expect(title == song.title)
-        }
-        #expect(try Decode.audioFile(out)[0].count == result.frames)
+        let result = try await session.export(to: out)
+        let asset = AVURLAsset(url: out)
+        let tracks = try await asset.load(.tracks)
+        #expect(tracks.map(\.mediaType) == [.audio])
+        #expect(try await asset.load(.availableChapterLocales).isEmpty)
+        if mode == .bridge { #expect(try Decode.audioFile(out)[0].count == result.frames) }
     }
 
-    @Test("Cue sheet and chapters can be turned off")
+    @Test("The cue sheet can be turned off")
     func optional() async throws {
         let dir = try Fixture.folder()
         let urls = try await taggedAlbum(in: dir)
         let session = try await StitchSession(urls: urls)
         var meta = await session.metadata
         meta.writeCueSheet = false
-        meta.writeChapters = false
         meta.title = "Custom"
         await session.setMetadata(meta)
         let out = dir.appendingPathComponent("joined.m4a")
@@ -114,7 +104,6 @@ struct MetadataTests {
         let t = try await tags(out)
         #expect(t[Tag.lyrics] == nil)
         #expect(try await t[Tag.title]?.load(.stringValue) == "Custom")
-        #expect(try await chapterGroups(out).isEmpty)
     }
 
     @Test("Cue sheet format matches aac_join's, rounded to the second")
