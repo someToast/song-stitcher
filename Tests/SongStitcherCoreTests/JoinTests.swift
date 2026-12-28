@@ -46,6 +46,31 @@ struct JoinTests {
         #expect(result.joins.allSatisfy { $0.reencodedFrames <= 8 * 1024 })
     }
 
+    @Test("An iTunes purchase record isn't copied into the joined file", arguments: [JoinMode.bridge, .exact])
+    func dropsPurchaseRecord(mode: JoinMode) async throws {
+        let dir = try Fixture.folder()
+        let album = try Fixture.album(in: dir)
+        // Give the first song a "pinf" atom, as iTunes Store files have
+        let source = try await SourceTrack.load(album.urls[0])
+        var size = 0
+        let cookie = CMAudioFormatDescriptionGetMagicCookie(source.formatDescription, sizeOut: &size)
+        let atoms = [kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms: ["pinf": Data(repeating: 7, count: 64)]] as CFDictionary
+        var purchased: CMAudioFormatDescription?
+        CMAudioFormatDescriptionCreate(allocator: nil, asbd: CMAudioFormatDescriptionGetStreamBasicDescription(source.formatDescription)!,
+                                       layoutSize: 0, layout: nil, magicCookieSize: size, magicCookie: cookie, extensions: atoms,
+                                       formatDescriptionOut: &purchased)
+        let bought = dir.appendingPathComponent("bought.m4a")
+        try await M4AWriter.write(to: bought, buffers: source.buffers, format: try #require(purchased), sampleRate: source.sampleRate,
+                                  framesPerPacket: source.fpp, priming: source.priming, remainder: source.remainder, metadata: [])
+        #expect(try Data(contentsOf: bought).range(of: Data("pinf".utf8)) != nil)
+
+        let out = dir.appendingPathComponent("joined.m4a")
+        let session = try await StitchSession(urls: [bought, album.urls[1]])
+        await session.setMode(mode)
+        try await session.export(to: out)
+        #expect(try Data(contentsOf: out).range(of: Data("pinf".utf8)) == nil)
+    }
+
     @Test("Bridge mode copies every other packet byte for byte")
     func bridgeCopiesPackets() async throws {
         let dir = try Fixture.folder()

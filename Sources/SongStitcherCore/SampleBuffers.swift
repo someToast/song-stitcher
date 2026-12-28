@@ -70,6 +70,24 @@ func makeCompressedBuffer(packets: [Data], format: CMFormatDescription, pts: CMT
     return out
 }
 
+/// `format` reduced to what a decoder needs: the stream description, the
+/// AAC configuration and the channel layout.
+///
+/// Songs bought from iTunes carry a signed purchase record ("pinf") in their
+/// sample description. It belongs to that one song, so it must not be copied
+/// into a joined file.
+func plainFormat(_ format: CMFormatDescription) throws -> CMFormatDescription {
+    guard let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(format) else { throw StitchError.writingFailed("not an audio format") }
+    var cookieSize = 0, layoutSize = 0
+    let cookie = CMAudioFormatDescriptionGetMagicCookie(format, sizeOut: &cookieSize)
+    let layout = CMAudioFormatDescriptionGetChannelLayout(format, sizeOut: &layoutSize)
+    var out: CMAudioFormatDescription?
+    let status = CMAudioFormatDescriptionCreate(allocator: nil, asbd: asbd, layoutSize: layoutSize, layout: layout,
+                                                magicCookieSize: cookieSize, magicCookie: cookie, extensions: nil, formatDescriptionOut: &out)
+    guard status == noErr, let out else { throw StitchError.writingFailed("audio format (\(status))") }
+    return out
+}
+
 /// The same packets under another (decoder-compatible) format description,
 /// at presentation time `pts`. Trims are not carried over.
 ///

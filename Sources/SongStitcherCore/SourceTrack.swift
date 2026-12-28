@@ -83,7 +83,7 @@ final class SourceTrack: @unchecked Sendable {
         do {
             guard let t = try await asset.loadTracks(withMediaType: .audio).first else { throw StitchError.unreadable(file: name, reason: "no audio track") }
             guard let f = try await t.load(.formatDescriptions).first else { throw StitchError.unreadable(file: name, reason: "no audio format") }
-            track = t; format = f
+            track = t; format = try plainFormat(f)
         } catch let e as StitchError { throw e } catch {
             throw StitchError.unreadable(file: name, reason: error.localizedDescription)
         }
